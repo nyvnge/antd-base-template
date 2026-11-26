@@ -1,12 +1,20 @@
-import { Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
-import { AppShell } from '@/shared/components/layout/AppShell';
-import { TopProgressBar } from '@/shared/components/feedback/TopProgressBar';
-import { Providers } from './providers';
+import { Suspense } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { AppShell } from "@/shared/components/layout/AppShell";
+import { TopProgressBar } from "@/shared/components/feedback/TopProgressBar";
+import { Providers } from "./providers";
+import { OverviewPage } from "@/features/dashboard/pages/OverviewPage";
 
 function PageLoader() {
   return (
-    <div style={{ display: 'flex', height: '100vh', alignItems: 'center', justifyContent: 'center' }}>
+    <div
+      style={{
+        display: "flex",
+        height: "100vh",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       Loading…
     </div>
   );
@@ -19,9 +27,12 @@ export function App() {
       <Suspense fallback={<PageLoader />}>
         <AppShell>
           <Routes>
-            <Route path="/" element={<div>Dashboard placeholder</div>} />
-            <Route path="/dashboard" element={<div>Dashboard placeholder</div>} />
-            <Route path="/workspace/*" element={<div>Workspace placeholder</div>} />
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<OverviewPage />} />
+            <Route
+              path="/workspace/*"
+              element={<div>Workspace placeholder</div>}
+            />
             <Route path="/settings" element={<div>Settings placeholder</div>} />
           </Routes>
         </AppShell>

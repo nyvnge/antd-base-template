@@ -1,21 +1,23 @@
-import { Breadcrumb, Input } from 'antd';
-import { PiMagnifyingGlassFill } from 'react-icons/pi';
-import { NAV_ITEMS } from './nav-data';
+import { Input } from "antd";
+import { PiListFill, PiMagnifyingGlassFill } from "react-icons/pi";
 
 interface AppHeaderProps {
-  readonly activeSection: string;
-  readonly pageLabel: string;
+  readonly onMenuClick: () => void;
 }
 
-export function AppHeader({ activeSection, pageLabel }: AppHeaderProps) {
-  const sectionLabel = NAV_ITEMS.find((item) => item.id === activeSection)?.label ?? '';
-
+export function AppHeader({ onMenuClick }: AppHeaderProps) {
   return (
     <header className="app-header">
-      <Breadcrumb
-        items={[{ title: sectionLabel }, { title: pageLabel }]}
-        style={{ fontSize: 13 }}
-      />
+      <div className="app-header__left">
+        <button
+          type="button"
+          aria-label="Open navigation"
+          className="app-header__menu-button"
+          onClick={onMenuClick}
+        >
+          <PiListFill size={18} />
+        </button>
+      </div>
 
       <Input
         placeholder="Search…"

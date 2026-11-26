@@ -1,27 +1,35 @@
-import { Avatar, Dropdown, Segmented, type MenuProps } from "antd";
+import { Avatar, Dropdown, Segmented, type MenuProps } from 'antd';
+import { useNavigate } from 'react-router-dom';
 import {
   PiGearFill,
   PiMoonFill,
   PiSignOutFill,
   PiSunFill,
-} from "react-icons/pi";
-import { useThemeStore, type ColorMode } from "@/shared/stores/useThemeStore";
+} from 'react-icons/pi';
+import { useThemeStore, type ColorMode } from '@/shared/stores/useThemeStore';
+import { startTopProgress } from '@/shared/components/feedback/TopProgressBar';
 
 const THEME_OPTIONS: Array<{ label: React.ReactNode; value: ColorMode }> = [
-  { label: <PiSunFill size={14} />, value: "light" },
-  { label: <PiMoonFill size={14} />, value: "dark" },
-  { label: "Auto", value: "system" },
+  { label: <PiSunFill size={14} />, value: 'light' },
+  { label: <PiMoonFill size={14} />, value: 'dark' },
+  { label: 'Auto', value: 'system' },
 ];
 
 export function NavUser() {
+  const navigate = useNavigate();
   const mode = useThemeStore((s) => s.mode);
   const setMode = useThemeStore((s) => s.setMode);
 
-  const items: MenuProps["items"] = [
+  function handleSignOut() {
+    startTopProgress();
+    navigate('/login');
+  }
+
+  const items: MenuProps['items'] = [
     {
-      key: "theme",
+      key: 'theme',
       label: (
-        <div onClick={(e) => e.stopPropagation()} style={{ padding: "4px 0" }}>
+        <div onClick={(e) => e.stopPropagation()} style={{ padding: '4px 0' }}>
           <Segmented
             size="small"
             value={mode}
@@ -32,20 +40,21 @@ export function NavUser() {
         </div>
       ),
     },
-    { type: "divider" },
-    { key: "settings", icon: <PiGearFill size={16} />, label: "Preferences" },
+    { type: 'divider' },
+    { key: 'settings', icon: <PiGearFill size={16} />, label: 'Preferences' },
     {
-      key: "signout",
+      key: 'signout',
       icon: <PiSignOutFill size={16} />,
-      label: "Sign out",
+      label: 'Sign out',
       danger: true,
+      onClick: handleSignOut,
     },
   ];
 
   return (
-    <Dropdown menu={{ items }} placement="topLeft" trigger={["click"]}>
+    <Dropdown menu={{ items }} placement="topLeft" trigger={['click']}>
       <button type="button" className="app-rail__button" aria-label="Account">
-        <Avatar size={28} style={{ background: "var(--ant-color-primary)" }}>
+        <Avatar size={28} style={{ background: 'var(--ant-color-primary)' }}>
           N
         </Avatar>
       </button>

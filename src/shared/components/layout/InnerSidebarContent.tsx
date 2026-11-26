@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, type MenuProps } from "antd";
 import { INNER_NAV } from "./nav-data";
 import type { InnerNavItem, InnerNavLeaf } from "./types";
@@ -14,14 +14,15 @@ function toMenuItem(item: InnerNavItem, index: number): MenuItem {
       label: item.title,
       children: item.subItems.map((sub: InnerNavLeaf) => ({
         key: sub.url,
-        label: sub.title,
+        icon: sub.icon,
+        label: <Link to={sub.url}>{sub.title}</Link>,
       })),
     };
   }
   return {
     key: item.url ?? `${item.title}-${index}`,
     icon: item.icon,
-    label: item.title,
+    label: item.url ? <Link to={item.url}>{item.title}</Link> : item.title,
   };
 }
 
@@ -39,7 +40,6 @@ interface InnerSidebarContentProps {
 export function InnerSidebarContent({
   activeSection,
 }: InnerSidebarContentProps) {
-  const navigate = useNavigate();
   const location = useLocation();
   const navData = INNER_NAV[activeSection];
 
@@ -88,10 +88,6 @@ export function InnerSidebarContent({
       selectedKeys={selectedKeys}
       defaultOpenKeys={openKeys}
       style={{ border: "none", background: "transparent" }}
-      onClick={({ key }) => {
-        if (key.startsWith("group-")) return;
-        navigate(key);
-      }}
     />
   );
 }

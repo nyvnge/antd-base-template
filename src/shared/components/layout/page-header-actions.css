@@ -1,0 +1,36 @@
+.page-header-actions__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-header-actions__label-short {
+  display: none;
+}
+
+.page-header-actions__chevron {
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.page-header-actions__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.page-header-actions__check {
+  color: var(--ant-color-primary);
+  font-size: 13px;
+}
+
+@media (max-width: 639px) {
+  .page-header-actions__label-full {
+    display: none;
+  }
+  .page-header-actions__label-short {
+    display: inline;
+  }
+}

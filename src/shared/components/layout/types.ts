@@ -5,6 +5,8 @@ export interface NavItem {
   readonly label: string;
   readonly icon: ReactNode;
   readonly badge?: number;
+  /** Where this rail icon links to — the section's default page. */
+  readonly defaultUrl: string;
 }
 
 export interface InnerNavLeaf {
