@@ -1,0 +1,68 @@
+import {
+  PiGearFill,
+  PiHouseFill,
+  PiSquaresFourFill,
+  PiStackFill,
+} from "react-icons/pi";
+import type { InnerNavData, NavItem } from "./types";
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: <PiHouseFill />,
+  },
+  {
+    id: "workspace",
+    label: "Workspace",
+    icon: <PiSquaresFourFill />,
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    icon: <PiGearFill />,
+  },
+];
+
+export const INNER_NAV: Record<string, InnerNavData> = {
+  dashboard: {
+    groups: [
+      {
+        id: "overview",
+        label: "Overview",
+        items: [
+          { title: "Overview", icon: <PiHouseFill />, url: "/dashboard" },
+        ],
+      },
+    ],
+  },
+  workspace: {
+    groups: [
+      {
+        id: "records",
+        label: "Records",
+        items: [
+          {
+            title: "Example Module",
+            icon: <PiStackFill />,
+            subItems: [
+              { title: "List", url: "/workspace/example" },
+              { title: "Create New", url: "/workspace/example/new" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  settings: {
+    groups: [
+      {
+        id: "general",
+        label: "General",
+        items: [
+          { title: "General Settings", icon: <PiGearFill />, url: "/settings" },
+        ],
+      },
+    ],
+  },
+};
