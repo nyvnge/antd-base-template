@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
 
-  --frame-border: color-mix(in oklab, var(--ant-color-text) 10%, transparent);
+  --frame-border: color-mix(in oklab, var(--ant-color-text) 16%, transparent);
 }
 
 [data-theme='dark'] {

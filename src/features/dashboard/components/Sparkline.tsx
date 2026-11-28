@@ -1,4 +1,4 @@
-import { Bar, BarChart, ResponsiveContainer } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer } from "recharts";
 
 interface SparklineProps {
   readonly data: readonly number[];
@@ -11,7 +11,12 @@ export function Sparkline({ data, color }: SparklineProps) {
   return (
     <ResponsiveContainer width={48} height={32}>
       <BarChart data={chartData} barCategoryGap={2}>
-        <Bar dataKey="value" radius={[2, 2, 2, 2]} fill={color} isAnimationActive={false} />
+        <Bar
+          dataKey="value"
+          radius={[2, 2, 2, 2]}
+          fill={color}
+          isAnimationActive={false}
+        />
       </BarChart>
     </ResponsiveContainer>
   );

@@ -290,3 +290,9 @@
 .team-table__coverage .ant-progress {
   flex: 1;
 }
+
+.team-table__frame {
+  border: 1px solid var(--frame-border);
+  border-radius: 10px;
+  overflow: hidden;
+}

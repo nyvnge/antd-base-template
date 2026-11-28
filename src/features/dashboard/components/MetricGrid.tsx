@@ -1,7 +1,7 @@
-import { Tag } from 'antd';
-import { Frame, FramePanel } from '@/shared/components/ui/Frame';
-import { Sparkline } from './Sparkline';
-import { METRICS, TONE_TAG_COLOR, TONE_VAR } from '../data';
+import { Tag } from "antd";
+import { Frame, FramePanel } from "@/shared/components/ui/Frame";
+import { Sparkline } from "./Sparkline";
+import { METRICS, TONE_TAG_COLOR, TONE_VAR } from "../data";
 
 export function MetricGrid() {
   return (
@@ -11,7 +11,10 @@ export function MetricGrid() {
           <FramePanel className="metric-card__body">
             <div className="metric-card__top">
               <div className="metric-card__identity">
-                <span className="metric-card__icon" style={{ color: TONE_VAR[metric.tone] }}>
+                <span
+                  className="metric-card__icon"
+                  style={{ color: TONE_VAR[metric.tone] }}
+                >
                   {metric.icon}
                 </span>
                 <div className="metric-card__labels">
@@ -24,7 +27,10 @@ export function MetricGrid() {
 
             <div className="metric-card__bottom">
               <span className="metric-card__value">{metric.value}</span>
-              <Sparkline data={metric.sparkline} color={TONE_VAR[metric.tone]} />
+              <Sparkline
+                data={metric.sparkline}
+                color={TONE_VAR[metric.tone]}
+              />
             </div>
           </FramePanel>
         </Frame>

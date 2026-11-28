@@ -1,12 +1,12 @@
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import {
   Frame,
   FrameDescription,
   FrameHeader,
   FramePanel,
   FrameTitle,
-} from '@/shared/components/ui/Frame';
-import { DONUT_DATA } from '../data';
+} from "@/shared/components/ui/Frame";
+import { DONUT_DATA } from "../data";
 
 export function CapacityDonut() {
   const total = DONUT_DATA.reduce((sum, slice) => sum + slice.value, 0);
@@ -42,8 +42,8 @@ export function CapacityDonut() {
                 <Tooltip
                   formatter={(value, name) => [`${value}%`, String(name)]}
                   contentStyle={{
-                    background: 'var(--ant-color-bg-container)',
-                    border: '1px solid var(--ant-color-border)',
+                    background: "var(--ant-color-bg-container)",
+                    border: "1px solid var(--ant-color-border)",
                     borderRadius: 8,
                     fontSize: 12,
                   }}
@@ -59,7 +59,10 @@ export function CapacityDonut() {
           <ul className="donut-legend">
             {DONUT_DATA.map((slice) => (
               <li key={slice.key} className="donut-legend__row">
-                <span className="donut-legend__dot" style={{ background: slice.color }} />
+                <span
+                  className="donut-legend__dot"
+                  style={{ background: slice.color }}
+                />
                 <span className="donut-legend__name">{slice.name}</span>
                 <span className="donut-legend__value">{slice.value}%</span>
               </li>

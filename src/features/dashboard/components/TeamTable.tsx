@@ -1,4 +1,4 @@
-import { Avatar, Progress, Table, Tag, type TableProps } from 'antd';
+import { Avatar, Progress, Table, Tag, type TableProps } from "antd";
 import {
   Frame,
   FrameDescription,
@@ -6,20 +6,20 @@ import {
   FrameHeaderRow,
   FramePanel,
   FrameTitle,
-} from '@/shared/components/ui/Frame';
-import { STATUS_TAG_COLOR, TEAM_ROWS, type TeamMemberRow } from '../data';
+} from "@/shared/components/ui/Frame";
+import { STATUS_TAG_COLOR, TEAM_ROWS, type TeamMemberRow } from "../data";
 
 function initials(name: string): string {
   return name
-    .split(' ')
+    .split(" ")
     .map((part) => part[0])
-    .join('');
+    .join("");
 }
 
-const columns: TableProps<TeamMemberRow>['columns'] = [
+const columns: TableProps<TeamMemberRow>["columns"] = [
   {
-    title: 'Member',
-    dataIndex: 'name',
+    title: "Member",
+    dataIndex: "name",
     render: (_, row) => (
       <div className="team-table__member">
         <Avatar size={32}>{initials(row.name)}</Avatar>
@@ -31,8 +31,8 @@ const columns: TableProps<TeamMemberRow>['columns'] = [
     ),
   },
   {
-    title: 'Coverage',
-    dataIndex: 'coverage',
+    title: "Coverage",
+    dataIndex: "coverage",
     render: (value: number) => (
       <div className="team-table__coverage">
         <Progress percent={value} size="small" showInfo={false} />
@@ -41,20 +41,20 @@ const columns: TableProps<TeamMemberRow>['columns'] = [
     ),
   },
   {
-    title: 'Avg Response',
-    dataIndex: 'responseHours',
+    title: "Avg Response",
+    dataIndex: "responseHours",
     render: (value: number) => `${value}h`,
-    responsive: ['md'],
+    responsive: ["md"],
   },
   {
-    title: 'Open Items',
-    dataIndex: 'openItems',
-    responsive: ['md'],
+    title: "Open Items",
+    dataIndex: "openItems",
+    responsive: ["md"],
   },
   {
-    title: 'Status',
-    dataIndex: 'status',
-    render: (status: TeamMemberRow['status']) => (
+    title: "Status",
+    dataIndex: "status",
+    render: (status: TeamMemberRow["status"]) => (
       <Tag color={STATUS_TAG_COLOR[status]}>{status}</Tag>
     ),
   },
@@ -62,19 +62,26 @@ const columns: TableProps<TeamMemberRow>['columns'] = [
 
 export function TeamTable() {
   return (
-    <Frame dense>
+    <Frame dense spacing="sm">
       <FramePanel>
-        <FrameHeaderRow extra={<Tag color="processing">{TEAM_ROWS.length} reps</Tag>}>
+        <FrameHeaderRow
+          extra={<Tag color="processing">{TEAM_ROWS.length} reps</Tag>}
+        >
           <FrameTitle>Team Performance</FrameTitle>
-          <FrameDescription>Coverage and open work by teammate</FrameDescription>
+          <FrameDescription>
+            Coverage and open work by teammate
+          </FrameDescription>
         </FrameHeaderRow>
-        <Table<TeamMemberRow>
-          rowKey="id"
-          columns={columns}
-          dataSource={[...TEAM_ROWS]}
-          pagination={false}
-          size="middle"
-        />
+
+        <div className="team-table__frame">
+          <Table<TeamMemberRow>
+            rowKey="id"
+            columns={columns}
+            dataSource={[...TEAM_ROWS]}
+            pagination={false}
+            size="small"
+          />
+        </div>
       </FramePanel>
     </Frame>
   );

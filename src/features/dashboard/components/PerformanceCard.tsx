@@ -1,4 +1,4 @@
-import { Button, Progress } from 'antd';
+import { Button, Progress } from "antd";
 import {
   Frame,
   FrameDescription,
@@ -6,8 +6,8 @@ import {
   FrameHeader,
   FramePanel,
   FrameTitle,
-} from '@/shared/components/ui/Frame';
-import { RECENT_ACTIVITY, TONE_VAR } from '../data';
+} from "@/shared/components/ui/Frame";
+import { RECENT_ACTIVITY, TONE_VAR } from "../data";
 
 export function PerformanceCard() {
   return (
@@ -38,11 +38,17 @@ export function PerformanceCard() {
             <span>Quarterly Target</span>
             <span>76%</span>
           </div>
-          <Progress percent={76} showInfo={false} strokeColor="var(--ant-color-primary)" />
+          <Progress
+            percent={76}
+            showInfo={false}
+            strokeColor="var(--ant-color-primary)"
+          />
         </div>
 
         <div className="performance-card__activity">
-          <span className="performance-card__activity-title">Recent Activity</span>
+          <span className="performance-card__activity-title">
+            Recent Activity
+          </span>
           <ul>
             {RECENT_ACTIVITY.map((item) => (
               <li key={item.id} className="performance-card__activity-row">
@@ -50,8 +56,12 @@ export function PerformanceCard() {
                   className="performance-card__activity-dot"
                   style={{ background: TONE_VAR[item.tone] }}
                 />
-                <span className="performance-card__activity-text">{item.title}</span>
-                <span className="performance-card__activity-time">{item.time}</span>
+                <span className="performance-card__activity-text">
+                  {item.title}
+                </span>
+                <span className="performance-card__activity-time">
+                  {item.time}
+                </span>
               </li>
             ))}
           </ul>

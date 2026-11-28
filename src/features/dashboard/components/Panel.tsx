@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { cx } from '@/shared/lib/cx';
+import type { ReactNode } from "react";
+import { cx } from "@/shared/lib/cx";
 
 interface PanelProps {
   readonly title?: ReactNode;
@@ -23,7 +23,7 @@ export function Panel({
   const hasHeader = Boolean(title || description || extra);
 
   return (
-    <div className={cx('panel', className)}>
+    <div className={cx("panel", className)}>
       {hasHeader && (
         <div className="panel__header">
           <div className="panel__heading">
@@ -33,7 +33,7 @@ export function Panel({
           {extra && <div className="panel__extra">{extra}</div>}
         </div>
       )}
-      <div className={cx('panel__body', bodyClassName)}>{children}</div>
+      <div className={cx("panel__body", bodyClassName)}>{children}</div>
       {footer && <div className="panel__footer">{footer}</div>}
     </div>
   );
