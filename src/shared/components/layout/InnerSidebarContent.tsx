@@ -1,36 +1,93 @@
-import { useMemo } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, type MenuProps } from "antd";
+import { PiCaretRight } from "react-icons/pi";
+import { cx } from "@/shared/lib/cx";
 import { INNER_NAV } from "./nav-data";
-import type { InnerNavItem, InnerNavLeaf } from "./types";
+import type { InnerNavBranch, InnerNavItem } from "./types";
 
-type MenuItem = Required<MenuProps>["items"][number];
-
-function toMenuItem(item: InnerNavItem, index: number): MenuItem {
-  if (item.subItems?.length) {
-    return {
-      key: `group-${index}-${item.title}`,
-      icon: item.icon,
-      label: item.title,
-      children: item.subItems.map((sub: InnerNavLeaf) => ({
-        key: sub.url,
-        icon: sub.icon,
-        label: <Link to={sub.url}>{sub.title}</Link>,
-      })),
-    };
-  }
-  return {
-    key: item.url ?? `${item.title}-${index}`,
-    icon: item.icon,
-    label: item.url ? <Link to={item.url}>{item.title}</Link> : item.title,
-  };
+function matchActiveUrl(
+  urls: readonly string[],
+  pathname: string,
+): string | undefined {
+  if (urls.includes(pathname)) return pathname;
+  return urls
+    .filter((url) => url !== "/" && pathname.startsWith(`${url}/`))
+    .sort((a, b) => b.length - a.length)[0];
 }
 
-function collectUrls(items: readonly InnerNavItem[]): string[] {
-  return items.flatMap((item) => {
-    if (item.subItems?.length) return item.subItems.map((sub) => sub.url);
-    return item.url ? [item.url] : [];
-  });
+function itemUrls(item: InnerNavItem): string[] {
+  return item.subItems ? item.subItems.map((sub) => sub.url) : [item.url];
+}
+
+function NavBadge({ count }: { readonly count?: number }) {
+  if (!count) return null;
+  return <span className="inner-nav__badge">{count}</span>;
+}
+
+interface NavLinkProps {
+  readonly url: string;
+  readonly title: string;
+  readonly icon?: ReactNode;
+  readonly badge?: number;
+  readonly isActive: boolean;
+}
+
+function NavLink({ url, title, icon, badge, isActive }: NavLinkProps) {
+  return (
+    <Link
+      to={url}
+      aria-current={isActive ? "page" : undefined}
+      className={cx("inner-nav__item", isActive && "is-active")}
+    >
+      {icon ? <span className="inner-nav__icon">{icon}</span> : null}
+      <span className="inner-nav__label">{title}</span>
+      <NavBadge count={badge} />
+    </Link>
+  );
+}
+
+interface NavBranchProps {
+  readonly item: InnerNavBranch;
+  readonly activeUrl?: string;
+}
+
+function NavBranch({ item, activeUrl }: NavBranchProps) {
+  const containsActive = item.subItems.some((sub) => sub.url === activeUrl);
+  const [open, setOpen] = useState(containsActive);
+
+  const [seenActiveUrl, setSeenActiveUrl] = useState(activeUrl);
+  if (activeUrl !== seenActiveUrl) {
+    setSeenActiveUrl(activeUrl);
+    if (containsActive) setOpen(true);
+  }
+
+  return (
+    <li className={cx("inner-nav__branch", open && "is-open")}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+        className={cx("inner-nav__item", containsActive && "is-ancestor")}
+      >
+        {item.icon ? <span className="inner-nav__icon">{item.icon}</span> : null}
+        <span className="inner-nav__label">{item.title}</span>
+        <NavBadge count={item.badge} />
+        <span className="inner-nav__caret" aria-hidden="true">
+          <PiCaretRight />
+        </span>
+      </button>
+
+      {open ? (
+        <ul className="inner-nav__sublist">
+          {item.subItems.map((sub) => (
+            <li key={sub.url}>
+              <NavLink {...sub} isActive={sub.url === activeUrl} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  );
 }
 
 interface InnerSidebarContentProps {
@@ -40,54 +97,42 @@ interface InnerSidebarContentProps {
 export function InnerSidebarContent({
   activeSection,
 }: InnerSidebarContentProps) {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const navData = INNER_NAV[activeSection];
-
-  const { menuItems, openKeys, selectedKeys } = useMemo(() => {
-    if (!navData)
-      return {
-        menuItems: [] as MenuItem[],
-        openKeys: [] as string[],
-        selectedKeys: [] as string[],
-      };
-
-    const items: MenuItem[] = navData.groups.map((group) => ({
-      key: `section-${group.id}`,
-      type: "group" as const,
-      label: group.label,
-      children: group.items.map(toMenuItem),
-    }));
-
-    const allUrls = navData.groups.flatMap((group) => collectUrls(group.items));
-    const matchedUrl = allUrls
-      .filter(
-        (url) =>
-          location.pathname === url || location.pathname.startsWith(`${url}/`),
-      )
-      .sort((a, b) => b.length - a.length)[0];
-
-    const parentKeys = navData.groups.flatMap((group) =>
-      group.items
-        .filter((item) => item.subItems?.some((sub) => sub.url === matchedUrl))
-        .map((item, idx) => `group-${idx}-${item.title}`),
-    );
-
-    return {
-      menuItems: items,
-      openKeys: parentKeys,
-      selectedKeys: matchedUrl ? [matchedUrl] : [],
-    };
-  }, [navData, location.pathname]);
-
   if (!navData) return null;
 
+  const urls = navData.groups.flatMap((group) => group.items.flatMap(itemUrls));
+  const activeUrl = matchActiveUrl(urls, pathname);
+
   return (
-    <Menu
-      mode="inline"
-      items={menuItems}
-      selectedKeys={selectedKeys}
-      defaultOpenKeys={openKeys}
-      style={{ border: "none", background: "transparent" }}
-    />
+    <>
+      <nav className="inner-nav">
+        {navData.groups.map((group, index) => (
+          <section key={group.id}>
+            {index > 0 ? <div className="inner-nav__separator" /> : null}
+            <p className="inner-nav__section-title">{group.label}</p>
+            <ul className="inner-nav__list">
+              {group.items.map((item) =>
+                item.subItems ? (
+                  <NavBranch
+                    key={item.title}
+                    item={item}
+                    activeUrl={activeUrl}
+                  />
+                ) : (
+                  <li key={item.url}>
+                    <NavLink {...item} isActive={item.url === activeUrl} />
+                  </li>
+                ),
+              )}
+            </ul>
+          </section>
+        ))}
+      </nav>
+
+      {navData.footer ? (
+        <div className="inner-nav__footer">{navData.footer}</div>
+      ) : null}
+    </>
   );
 }

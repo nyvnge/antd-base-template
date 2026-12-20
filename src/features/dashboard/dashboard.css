@@ -1,4 +1,5 @@
 .overview-page {
+  container: overview / inline-size;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -9,95 +10,131 @@
 
 .overview-page__split {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
-@media (min-width: 1100px) {
+@container overview (min-width: 960px) {
   .overview-page__split {
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: stretch;
   }
 }
 
+/* ── Metric cards ── */
+
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
 }
 
-@media (min-width: 640px) {
+@container overview (min-width: 460px) {
   .metric-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.metric-card__body {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 92px;
+@container overview (min-width: 960px) {
+  .metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.metric-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.metric-card__identity {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.metric-card {
   min-width: 0;
 }
 
-.metric-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  background: color-mix(in oklab, currentColor 12%, transparent);
-  font-size: 15px;
+.metric-card .metric-card__body {
+  gap: 10px;
 }
 
-.metric-card__labels {
+.metric-card__head {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
 }
 
 .metric-card__title {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ant-color-text);
-  white-space: nowrap;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ant-color-text-secondary);
 }
 
-.metric-card__detail {
-  font-size: 11px;
+.metric-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 16px;
   color: var(--ant-color-text-tertiary);
 }
 
-.metric-card__bottom {
+.metric-card__main {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+  min-width: 0;
 }
 
 .metric-card__value {
-  font-size: 20px;
+  white-space: nowrap;
+  font-size: 24px;
   font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--ant-color-text);
 }
+
+.metric-card__spark {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.metric-card__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.metric-card__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-card__delta svg {
+  width: 13px;
+  height: 13px;
+}
+
+.metric-card__delta.is-positive {
+  color: var(--ant-color-success);
+}
+
+.metric-card__delta.is-negative {
+  color: var(--ant-color-error);
+}
+
+.metric-card__delta.is-neutral {
+  color: var(--ant-color-text-secondary);
+}
+
+.metric-card__detail {
+  color: var(--ant-color-text-tertiary);
+}
+
+/* ── Performance card ── */
 
 .performance-card__stats {
   display: grid;
@@ -175,6 +212,8 @@
   flex-shrink: 0;
 }
 
+/* ── Donut (legacy — unused once CapacityDonut uses capacity-donut.css) ── */
+
 .donut-layout {
   display: flex;
   flex-wrap: wrap;
@@ -187,19 +226,6 @@
   width: 140px;
   height: 140px;
   flex-shrink: 0;
-}
-
-.donut-chart::before {
-  content: '';
-  position: absolute;
-  inset: -12px;
-  z-index: -1;
-  background: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--ant-color-primary) 16%, transparent),
-    transparent 70%
-  );
-  filter: blur(14px);
 }
 
 .donut-chart__center {
@@ -257,6 +283,8 @@
   color: var(--ant-color-text-tertiary);
   font-weight: 500;
 }
+
+/* ── Team table ── */
 
 .team-table__member {
   display: flex;

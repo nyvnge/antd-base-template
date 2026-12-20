@@ -1,5 +1,5 @@
 import { Input } from "antd";
-import { PiListFill, PiMagnifyingGlassFill } from "react-icons/pi";
+import { PiList, PiMagnifyingGlass } from "react-icons/pi";
 
 interface AppHeaderProps {
   readonly onMenuClick: () => void;
@@ -15,15 +15,21 @@ export function AppHeader({ onMenuClick }: AppHeaderProps) {
           className="app-header__menu-button"
           onClick={onMenuClick}
         >
-          <PiListFill size={18} />
+          <PiList size={18} />
         </button>
       </div>
 
       <Input
         placeholder="Search…"
-        prefix={<PiMagnifyingGlassFill size={16} />}
+        prefix={
+          <span className="app-header__search-icon" aria-hidden="true">
+            <PiMagnifyingGlass />
+          </span>
+        }
         className="app-header__search"
-        onFocus={(e) => e.currentTarget.blur()}
+        onFocus={
+          (e) => e.currentTarget.blur()
+        }
       />
     </header>
   );

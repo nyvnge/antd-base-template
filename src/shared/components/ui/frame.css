@@ -68,13 +68,6 @@
   --footer-py: 18px;
 }
 
-/* ── Dense ──
- * reui's own dense mode never strips the panel's border/background/shadow —
- * it removes the FRAME's outer apron (padding, gap, border) and widens the
- * panel's radius to the frame's full radius, so the single FramePanel reads
- * as one seamless rounded card instead of a card-within-a-card. Fixed to
- * match: the frame becomes an invisible wrapper, and the panel alone carries
- * the visible border/background/shadow/radius. */
 .frame[data-dense='true'] {
   padding: 0;
   gap: 0;

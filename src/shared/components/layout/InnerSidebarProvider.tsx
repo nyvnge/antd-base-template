@@ -3,14 +3,14 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useRef,
+  useLayoutEffect,
   useState,
   type ReactNode,
 } from "react";
 
-const INNER_MIN = 200;
+const INNER_MIN = 168;
 const INNER_MAX = 360;
-const INNER_DEFAULT = 240;
+const INNER_DEFAULT = 200;
 const STORAGE_KEY = "app:inner-sidebar-width";
 
 function readSavedWidth(): number {
@@ -40,7 +40,7 @@ export function InnerSidebarProvider({ children }: InnerSidebarProviderProps) {
   const [width, setWidth] = useState(readSavedWidth);
   const [isResizing, setIsResizing] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.style.setProperty(
       "--sidebar-width-inner",
       `${width}px`,

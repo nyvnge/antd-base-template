@@ -80,6 +80,8 @@ export function TeamTable() {
             dataSource={[...TEAM_ROWS]}
             pagination={false}
             size="small"
+            scroll={{ x: "max-content" }}
+            bordered
           />
         </div>
       </FramePanel>

@@ -11,7 +11,7 @@ export function Logo() {
       <rect width={28} height={28} rx={8} fill="var(--ant-color-primary)" />
       <path
         d="M9 19V9h3.2l3.1 6.4L18.4 9H21v10h-2.4v-6.6l-2.9 6.6h-1.6l-2.9-6.6V19H9Z"
-        fill="white"
+        fill="var(--shell-surface)"
       />
     </svg>
   );

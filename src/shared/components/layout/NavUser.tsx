@@ -1,18 +1,14 @@
-import { Avatar, Dropdown, Segmented, type MenuProps } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import {
-  PiGearFill,
-  PiMoonFill,
-  PiSignOutFill,
-  PiSunFill,
-} from 'react-icons/pi';
-import { useThemeStore, type ColorMode } from '@/shared/stores/useThemeStore';
-import { startTopProgress } from '@/shared/components/feedback/TopProgressBar';
+import { Avatar, Dropdown, Segmented, type MenuProps } from "antd";
+import type { ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { PiGear, PiMoon, PiSignOut, PiSun } from "react-icons/pi";
+import { useThemeStore, type ColorMode } from "@/shared/stores/useThemeStore";
+import { startTopProgress } from "@/shared/components/feedback/TopProgressBar";
 
-const THEME_OPTIONS: Array<{ label: React.ReactNode; value: ColorMode }> = [
-  { label: <PiSunFill size={14} />, value: 'light' },
-  { label: <PiMoonFill size={14} />, value: 'dark' },
-  { label: 'Auto', value: 'system' },
+const THEME_OPTIONS: Array<{ label: ReactNode; value: ColorMode }> = [
+  { label: <PiSun size={14} aria-label="Light" />, value: "light" },
+  { label: <PiMoon size={14} aria-label="Dark" />, value: "dark" },
+  { label: "Auto", value: "system" },
 ];
 
 export function NavUser() {
@@ -22,14 +18,14 @@ export function NavUser() {
 
   function handleSignOut() {
     startTopProgress();
-    navigate('/login');
+    navigate("/login");
   }
 
-  const items: MenuProps['items'] = [
+  const items: MenuProps["items"] = [
     {
-      key: 'theme',
+      key: "theme",
       label: (
-        <div onClick={(e) => e.stopPropagation()} style={{ padding: '4px 0' }}>
+        <div onClick={(e) => e.stopPropagation()} style={{ padding: "4px 0" }}>
           <Segmented
             size="small"
             value={mode}
@@ -40,21 +36,21 @@ export function NavUser() {
         </div>
       ),
     },
-    { type: 'divider' },
-    { key: 'settings', icon: <PiGearFill size={16} />, label: 'Preferences' },
+    { type: "divider" },
+    { key: "settings", icon: <PiGear size={16} />, label: "Preferences" },
     {
-      key: 'signout',
-      icon: <PiSignOutFill size={16} />,
-      label: 'Sign out',
+      key: "signout",
+      icon: <PiSignOut size={16} />,
+      label: "Sign out",
       danger: true,
       onClick: handleSignOut,
     },
   ];
 
   return (
-    <Dropdown menu={{ items }} placement="topLeft" trigger={['click']}>
-      <button type="button" className="app-rail__button" aria-label="Account">
-        <Avatar size={28} style={{ background: 'var(--ant-color-primary)' }}>
+    <Dropdown menu={{ items }} placement="topLeft" trigger={["click"]}>
+      <button type="button" className="app-rail__user" aria-label="Account">
+        <Avatar size={24} shape="square" className="app-rail__avatar">
           N
         </Avatar>
       </button>

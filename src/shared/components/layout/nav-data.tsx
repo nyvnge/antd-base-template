@@ -1,29 +1,31 @@
 import {
+  PiGear,
   PiGearFill,
+  PiHouse,
   PiHouseFill,
   PiSquaresFourFill,
-  PiStackFill,
-} from 'react-icons/pi';
-import type { InnerNavData, NavItem } from './types';
+  PiStack,
+} from "react-icons/pi";
+import type { InnerNavData, NavItem } from "./types";
 
 export const NAV_ITEMS: readonly NavItem[] = [
   {
-    id: 'dashboard',
-    label: 'Dashboard',
+    id: "dashboard",
+    label: "Dashboard",
     icon: <PiHouseFill />,
-    defaultUrl: '/dashboard',
+    defaultUrl: "/dashboard",
   },
   {
-    id: 'workspace',
-    label: 'Workspace',
+    id: "workspace",
+    label: "Workspace",
     icon: <PiSquaresFourFill />,
-    defaultUrl: '/workspace/example',
+    defaultUrl: "/workspace/example",
   },
   {
-    id: 'settings',
-    label: 'Settings',
+    id: "settings",
+    label: "Settings",
     icon: <PiGearFill />,
-    defaultUrl: '/settings',
+    defaultUrl: "/settings",
   },
 ];
 
@@ -31,24 +33,24 @@ export const INNER_NAV: Record<string, InnerNavData> = {
   dashboard: {
     groups: [
       {
-        id: 'overview',
-        label: 'Overview',
-        items: [{ title: 'Overview', icon: <PiHouseFill />, url: '/dashboard' }],
+        id: "overview",
+        label: "Overview",
+        items: [{ title: "Overview", icon: <PiHouse />, url: "/dashboard" }],
       },
     ],
   },
   workspace: {
     groups: [
       {
-        id: 'records',
-        label: 'Records',
+        id: "records",
+        label: "Records",
         items: [
           {
-            title: 'Example Module',
-            icon: <PiStackFill />,
+            title: "Example Module",
+            icon: <PiStack />,
             subItems: [
-              { title: 'List', url: '/workspace/example' },
-              { title: 'Create New', url: '/workspace/example/new' },
+              { title: "List", url: "/workspace/example" },
+              { title: "Create New", url: "/workspace/example/new" },
             ],
           },
         ],
@@ -58,9 +60,11 @@ export const INNER_NAV: Record<string, InnerNavData> = {
   settings: {
     groups: [
       {
-        id: 'general',
-        label: 'General',
-        items: [{ title: 'General Settings', icon: <PiGearFill />, url: '/settings' }],
+        id: "general",
+        label: "General",
+        items: [
+          { title: "General Settings", icon: <PiGear />, url: "/settings" },
+        ],
       },
     ],
   },

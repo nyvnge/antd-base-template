@@ -5,24 +5,27 @@ export interface NavItem {
   readonly label: string;
   readonly icon: ReactNode;
   readonly badge?: number;
-  /** Where this rail icon links to — the section's default page. */
   readonly defaultUrl: string;
 }
 
-export interface InnerNavLeaf {
+interface InnerNavBase {
   readonly title: string;
-  readonly url: string;
   readonly icon?: ReactNode;
   readonly badge?: number;
 }
 
-export interface InnerNavItem {
-  readonly title: string;
-  readonly icon?: ReactNode;
-  readonly url?: string;
-  readonly badge?: number;
-  readonly subItems?: readonly InnerNavLeaf[];
+export interface InnerNavLink extends InnerNavBase {
+  readonly url: string;
+  readonly subItems?: never;
 }
+
+export interface InnerNavBranch extends InnerNavBase {
+  readonly subItems: readonly InnerNavLeaf[];
+  readonly url?: never;
+}
+
+export type InnerNavLeaf = InnerNavLink;
+export type InnerNavItem = InnerNavLink | InnerNavBranch;
 
 export interface InnerNavGroup {
   readonly id: string;

@@ -1,36 +1,26 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
-import { Layout } from "antd";
 import { AppHeader } from "./AppHeader";
 import { AppSidebar } from "./AppSidebar";
 import { InnerSidebar } from "./InnerSidebar";
 import { InnerSidebarContent } from "./InnerSidebarContent";
 import { InnerSidebarProvider } from "./InnerSidebarProvider";
 import { InnerSidebarRailToggle } from "./InnerSidebarRailToggle";
+import { MobileNavDrawer } from "./MobileNavDrawer";
+import { NAV_ITEMS } from "./nav-data";
 import { PageHeader } from "./PageHeader";
 import { PageHeaderActions } from "./PageHeaderActions";
-import { NAV_ITEMS } from "./nav-data";
 import { pageLabelFromPathname, sectionFromPathname } from "./route-helpers";
 import "./layout.css";
 
-const { Content } = Layout;
+const HAS_OWN_HEADER = new Set<string>([]);
 
 interface AppShellProps {
   readonly children: ReactNode;
 }
 
-/**
- * Routes that render their own in-page header skip the shared PageHeader so
- * it never doubles up. Empty for now — add a route segment here once a
- * feature grows a bespoke header of its own.
- */
-const HAS_OWN_HEADER = new Set<string>([]);
-
 export function AppShell({ children }: AppShellProps) {
   const location = useLocation();
-
-  // Derived from the URL, not local state — AppSidebar navigates via real
-  // <Link>s, so nothing ever calls a setter to keep local state in sync.
   const activeSection = useMemo(
     () => sectionFromPathname(location.pathname),
     [location.pathname],
@@ -45,27 +35,38 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <InnerSidebarProvider>
-      <Layout className="app-shell">
+      <div className="app-shell">
         <AppSidebar activeSection={activeSection} />
         <InnerSidebarRailToggle />
 
-        <InnerSidebar label={sectionLabel}>
-          <InnerSidebarContent activeSection={activeSection} />
-        </InnerSidebar>
-
-        <Layout className="app-shell__main">
+        <main className="app-shell__inset">
           <AppHeader onMenuClick={() => setMobileNavOpen(true)} />
-          <Content className="app-shell__content">
-            {showPageHeader ? (
-              <PageHeader
-                crumbs={["Home", sectionLabel, pageLabel]}
-                actions={<PageHeaderActions segment={segment} />}
-              />
-            ) : null}
-            {children}
-          </Content>
-        </Layout>
-      </Layout>
+
+          <div className="app-shell__body">
+            <InnerSidebar label={sectionLabel}>
+              <InnerSidebarContent activeSection={activeSection} />
+            </InnerSidebar>
+
+            <div className="app-shell__content">
+              {showPageHeader ? (
+                <div className="app-shell__page-header">
+                  <PageHeader
+                    crumbs={["Home", sectionLabel, pageLabel]}
+                    actions={<PageHeaderActions segment={segment} />}
+                  />
+                </div>
+              ) : null}
+              {children}
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <MobileNavDrawer
+        open={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+        activeSection={activeSection}
+      />
     </InnerSidebarProvider>
   );
 }

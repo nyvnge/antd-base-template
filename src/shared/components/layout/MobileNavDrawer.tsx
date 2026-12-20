@@ -18,7 +18,7 @@ export function MobileNavDrawer({ open, onClose, activeSection }: MobileNavDrawe
       open={open}
       onClose={onClose}
       placement="left"
-      width={300}
+      size={288}
       closable={false}
       styles={{ body: { padding: 0 } }}
     >
@@ -30,7 +30,6 @@ export function MobileNavDrawer({ open, onClose, activeSection }: MobileNavDrawe
           <div className="mobile-nav__logo">
             <Logo />
           </div>
-
           <ul className="mobile-nav__rail-items">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -48,12 +47,10 @@ export function MobileNavDrawer({ open, onClose, activeSection }: MobileNavDrawe
               );
             })}
           </ul>
-
           <div className="mobile-nav__rail-footer">
             <NavUser />
           </div>
         </div>
-
         <div className="mobile-nav__inner">
           <InnerSidebarContent activeSection={activeSection} />
         </div>

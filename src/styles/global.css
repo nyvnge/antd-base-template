@@ -2,10 +2,20 @@
   color-scheme: light dark;
 
   --frame-border: color-mix(in oklab, var(--ant-color-text) 16%, transparent);
+
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #94a3b8;
 }
 
 [data-theme='dark'] {
   --frame-border: rgba(255, 255, 255, 0.08);
+
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #64748b;
 }
 
 html,
