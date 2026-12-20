@@ -63,7 +63,6 @@ export function CapacityDonut() {
     };
   }, [period]);
 
-  // The donut centre shows the hovered platform, or the leader when idle.
   const focused =
     summary.rows.find((row) => row.key === activeKey) ?? summary.leader;
 

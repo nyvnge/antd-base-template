@@ -497,6 +497,26 @@
   transform: translateX(0);
 }
 
+/* ── Account menu ── */
+
+.nav-user__identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 2px 0;
+}
+
+.nav-user__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ant-color-text);
+}
+
+.nav-user__email {
+  font-size: 12px;
+  color: var(--ant-color-text-tertiary);
+}
+
 /* ── Mobile drawer ── */
 
 .mobile-nav {

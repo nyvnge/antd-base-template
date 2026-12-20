@@ -1,5 +1,8 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { Suspense, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { useRouteMeta } from "@/app/router/useRouteMeta";
+import { ErrorBoundary } from "@/shared/components/feedback/ErrorBoundary";
+import { PageLoader } from "@/shared/components/feedback/PageLoader";
 import { AppHeader } from "./AppHeader";
 import { AppSidebar } from "./AppSidebar";
 import { InnerSidebar } from "./InnerSidebar";
@@ -10,28 +13,23 @@ import { MobileNavDrawer } from "./MobileNavDrawer";
 import { NAV_ITEMS } from "./nav-data";
 import { PageHeader } from "./PageHeader";
 import { PageHeaderActions } from "./PageHeaderActions";
-import { pageLabelFromPathname, sectionFromPathname } from "./route-helpers";
 import "./layout.css";
 
-const HAS_OWN_HEADER = new Set<string>([]);
-
-interface AppShellProps {
-  readonly children: ReactNode;
-}
-
-export function AppShell({ children }: AppShellProps) {
+/**
+ * reui's inset layout, used as the layout route for every in-app page. The
+ * rail sits on the page background; the header, inner sidebar and page live
+ * inside one bordered, rounded card. Breadcrumbs and the active section come
+ * from the route registry, not from parsing the URL.
+ */
+export function AppShell() {
   const location = useLocation();
-  const activeSection = useMemo(
-    () => sectionFromPathname(location.pathname),
-    [location.pathname],
-  );
+  const meta = useRouteMeta();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
+  const activeSection = meta.section;
   const sectionLabel =
     NAV_ITEMS.find((item) => item.id === activeSection)?.label ?? "";
-  const pageLabel = pageLabelFromPathname(location.pathname);
   const segment = `/${location.pathname.split("/")[1] ?? ""}`;
-  const showPageHeader = !HAS_OWN_HEADER.has(segment);
 
   return (
     <InnerSidebarProvider>
@@ -48,15 +46,21 @@ export function AppShell({ children }: AppShellProps) {
             </InnerSidebar>
 
             <div className="app-shell__content">
-              {showPageHeader ? (
+              {meta.hidePageHeader ? null : (
                 <div className="app-shell__page-header">
                   <PageHeader
-                    crumbs={["Home", sectionLabel, pageLabel]}
+                    crumbs={["Home", sectionLabel, ...meta.trail].filter(Boolean)}
                     actions={<PageHeaderActions segment={segment} />}
                   />
                 </div>
-              ) : null}
-              {children}
+              )}
+
+              {/* Keyed by path: a crash on one page clears when you leave it. */}
+              <ErrorBoundary key={location.pathname}>
+                <Suspense fallback={<PageLoader />}>
+                  <Outlet />
+                </Suspense>
+              </ErrorBoundary>
             </div>
           </div>
         </main>

@@ -1,0 +1,89 @@
+/* ── Page loader ── */
+
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  height: 100%;
+}
+
+.page-loader.is-fullscreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--shell-bg);
+}
+
+.page-loader__label {
+  font-size: 13px;
+  color: var(--ant-color-text-tertiary);
+}
+
+/* ── Error state ── */
+
+.error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 24px;
+}
+
+.error-state.is-fullscreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--shell-bg);
+}
+
+.error-state__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.error-state__code {
+  font-family: var(--ant-font-family-code);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ant-color-text-tertiary);
+}
+
+.error-state__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ant-color-text);
+}
+
+.error-state__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ant-color-text-secondary);
+}
+
+.error-state__detail {
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--shell-border);
+  border-radius: 8px;
+  background: var(--shell-accent);
+  font-family: var(--ant-font-family-code);
+  font-size: 12px;
+  white-space: pre-wrap;
+  color: var(--ant-color-text-secondary);
+}
+
+.error-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
